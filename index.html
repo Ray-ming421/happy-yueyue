@@ -194,44 +194,123 @@
   </div>
 
   <script>
-    const blessings = [
-      '悦悦，你今天的样子真好看，连星星都忍不住多看你两眼 ✨',
-      '悦悦，世界很大，但你是我见过最温柔的那道光 💖',
-      '悦悦，不管今天发生了什么，记住有一个人永远觉得你超棒 🌟',
-      '悦悦，你的笑，比今晚的月色还要迷人一百倍 🌙',
-      '悦悦，遇见你，是我这辈子做过最对的选择 💑',
-      '悦悦，你是银河赠予我的糖，甜到心坎里了 🍬',
-      '悦悦，今天的你，配得上世间所有的美好 🌸',
-      '悦悦，如果有人问我什么是可爱，我会把你的名字脱口而出 🥰',
-      '悦悦，别低头，皇冠会掉；别皱眉，我会心疼 👑',
-      '悦悦，你是这个世界上，我最想写进诗里的人 📝',
-      '悦悦，春风十里，不如你嘴角微微上扬的那一刻 🍃',
-      '悦悦，你的眼睛里有星辰大海，我看了就再也挪不开 🌊',
-      '悦悦，生活有点苦，但你是那一勺蜂蜜，甜到刚好 🍯',
-      '悦悦，不需要什么超能力，你本身就闪闪发光 ✨',
-      '悦悦，每一天睁开眼，最期待的就是能想到你的样子 🌅',
-      '悦悦，你是温柔本身，是浪漫的定义，是我全部的欢喜 💗',
-      '悦悦，天气预报说今天晴，但我猜是因为你出现了 ☀️',
-      '悦悦，这个世界很吵，但你的声音是我最想听的安静 🎶',
-      '悦悦，想把你装进口袋，走到哪里都带着这份甜 🍭',
-      '悦悦，你笑起来的样子，能把冬天变成春天 🌸',
-      '悦悦，不要怀疑自己有多好，你值得被全世界温柔以待 💐',
-      '悦悦，今晚的梦，一定全是关于你的好事情 🌙',
-      '悦悦，你是夏日橘子汽水的第一口，清爽又甜蜜 🍊',
-      '悦悦，所有的幸运都藏在你的笑容里，多笑一笑吧 😄',
-      '悦悦，有你在的每一天，都是情人节 💝',
-      '悦悦，你是落日弥漫的橘，是天边透亮的星 🌇',
-      '悦悦，给我一个抱抱，我就拥有了整个宇宙 🫸',
-      '悦悦，你比今日份的奶茶还要让人上瘾 🧋',
-      '悦悦，做自己的女王，也做我心中永远的公主 👸',
-      '悦悦，星光不问赶路人，但我想问你今天开不开心 ⭐',
-      '悦悦，偶尔也想变成一颗星星，在你窗前亮一整晚 🌠',
-      '悦悦，你轻轻地笑了一声，我心里就放了一场烟花 🎆',
-      '悦悦，今天也是被你的可爱击中心脏的一天 💘',
-      '悦悦，别怕路很长，我会一直陪在你身旁 🫱',
-      '悦悦，想你的时候，时间都是草莓味的 🍓',
-      '悦悦，你是余光中笔下的第三种绝色，美得不讲道理 🌚',
+    // ===== 祝福语组合引擎（365+ 天不重样）=====
+    const prefixes = [
+      '悦悦，', '悦悦呀，', '亲爱的悦悦，', '小悦悦，',
+      '嘿，悦悦！', '悦悦宝贝，', '悦悦小姐姐，', '今天的悦悦，',
+      '听我说，悦悦——', '来，悦悦，', '悦悦乖乖，', 'Morning，悦悦！',
     ];
+
+    const bodies = [
+      '你今天的样子真好看，连星星都忍不住多看你两眼',
+      '世界很大，但你是我见过最温柔的那道光',
+      '你的笑，比今晚的月色还要迷人一百倍',
+      '遇见你，是我这辈子做过最对的选择',
+      '你是银河赠予我的糖，甜到心坎里了',
+      '今天的你，配得上世间所有的美好',
+      '如果有人问我什么是可爱，我会把你的名字脱口而出',
+      '别低头，皇冠会掉；别皱眉，我会心疼',
+      '你是这个世界上，我最想写进诗里的人',
+      '春风十里，不如你嘴角微微上扬的那一刻',
+      '你的眼睛里有星辰大海，我看了就再也挪不开',
+      '生活有点苦，但你是那一勺蜂蜜，甜到刚好',
+      '不需要什么超能力，你本身就闪闪发光',
+      '每一天睁开眼，最期待的就是能想到你的样子',
+      '你是温柔本身，是浪漫的定义',
+      '天气预报说今天阴，但我猜你一出门天就晴了',
+      '这个世界很吵，但你的笑声是我最想听的安静',
+      '想把你装进口袋，走到哪里都带着这份甜',
+      '你笑起来的样子，能把冬天变成春天',
+      '不要怀疑自己有多好，你值得被全世界温柔以待',
+      '今晚的梦，一定全是关于你的好事情',
+      '你是夏日橘子汽水的第一口，清爽又甜蜜',
+      '所有的幸运都藏在你的笑容里，多笑一笑吧',
+      '有你在的每一天，都是情人节',
+      '你是落日弥漫的橘，是天边透亮的星',
+      '给我一个抱抱，我就拥有了整个宇宙',
+      '你比今日份的奶茶还要让人上瘾',
+      '星光不问赶路人，但我想问你今天开不开心',
+      '偶尔也想变成一颗星星，在你窗前亮一整晚',
+      '你轻轻地笑了一声，我心里就放了一场烟花',
+      '今天也是被你的可爱击中心脏的一天',
+      '别怕路很长，我会一直陪在你身旁',
+      '想你的时候，连时间都是草莓味的',
+      '你的名字只有两个字，却填满了我的心',
+      '不管今天发生了什么，记住有一个人永远觉得你超棒',
+      '你是我绕过山河错落，才找到的人间烟火',
+      '每次看到你，都像第一次见你那样心动',
+      '不开心的时候就想想我吧，虽然不一定有用',
+      '我收集了好多星星，想全部都放进你眼里',
+      '希望你今天的心情和天气一样晴朗',
+      '你是那种让人看了一眼就想保护一辈子的人',
+      '你的存在，就是我每天最期待的事情',
+      '别太累，累了就靠着我，虽然我不一定在身边',
+      '你是月亮我都愿意当星星，围着你转',
+      '今天也要像小熊一样可可爱爱',
+      '做你自己就好，因为别人都有人做了',
+      '日子很长，但有你在就刚刚好',
+      '你是草莓味的风，吹过我心里的每个角落',
+      '每次想到你，嘴角就不自觉地上扬',
+      '你的可爱是天生自带的，不用任何修饰',
+      '偷偷告诉你，你是我见过最好看的女孩子',
+      '希望你的烦恼像手机电量一样，掉得慢一点',
+      '今天也要元气满满，因为你值得最好的一切',
+      '你笑起来的时候，空气都变成粉色的了',
+      '想变成你的影子，走到哪里都跟着你',
+      '你是我在茫茫人海中一眼就找到的人',
+      '生活如果有开关，你的出现就是一键快乐',
+      '众生皆苦，但你是草莓味的',
+      '你是藏在云层里的月亮，也是我穷极一生寻找的宝藏',
+      '把所有的温柔都设置成了仅你可见',
+      '愿世间的美好都与你环环相扣',
+      '你的眼睛真好看，里面有晴雨日月山川',
+      '想在秋天储存浪漫，冬天全都馈赠给你',
+      '你是我声色张扬下欲盖弥彰的温柔',
+      '人间美好大概就是：日落、晚风和你',
+      '你是近处的灯火，也是遥远的星河',
+      '保持热爱，奔赴山海，你值得世间一切美好',
+      '山野万里，你是我藏在微风里的欢喜',
+      '温柔是人间宝藏，而你便是那宝藏的主人',
+      '时光会走远，但爱你的心会一直在',
+      '你眸海温涟，藏山高水远，我的人间',
+      '月色尤其温柔，人间皆是浪漫，因为有你',
+      '希望你的生活里，每天都有小惊喜',
+      '你的可爱，可以治愈世间一切不可爱',
+      '你只管向前走，我会一直跟在你身后守护',
+      '错过了落日余晖，还好没错过你',
+      '愿你眼中有光芒，活成你想要的模样',
+      '你是上天最完美的作品，不接受反驳',
+      '世间万物，唯有你和美食不可辜负',
+      '你是我心动的开关，一按就亮',
+    ];
+
+    const emojis = [
+      '✨', '💖', '🌟', '🌙', '💑', '🍬', '🌸', '🥰', '👑', '📝',
+      '🍃', '🌊', '🍯', '🌅', '💗', '☀️', '🎶', '🍭', '💐', '🍊',
+      '😄', '💝', '🌇', '🧋', '👸', '⭐', '🌠', '🎆', '💘', '🫱',
+      '🍓', '🌈', '💫', '🦋', '🌻', '🎀', '💎', '🔥', '🎵', '🍀',
+      '🌸', '🫶', '💌', '🧸', '🍰', '💜', '🌷', '🕊️', '🎪', '💞',
+    ];
+
+    const usedCombos = [];
+    const MAX_HISTORY = 90;
+
+    function generateBlessing() {
+      let prefix, body, emoji, key;
+      let attempts = 0;
+      do {
+        prefix = prefixes[Math.floor(Math.random() * prefixes.length)];
+        body = bodies[Math.floor(Math.random() * bodies.length)];
+        emoji = emojis[Math.floor(Math.random() * emojis.length)];
+        key = `${prefix}|${body}|${emoji}`;
+        attempts++;
+      } while (usedCombos.includes(key) && attempts < 200);
+
+      usedCombos.push(key);
+      if (usedCombos.length > MAX_HISTORY) usedCombos.shift();
+
+      return prefix + body + ' ' + emoji;
+    }
 
     const canvas = document.getElementById('particles');
     const ctx = canvas.getContext('2d');
@@ -333,15 +412,35 @@
       while (particles.length > particleCount) particles.pop();
     });
 
+    let lastDate = '';
     function updateDate() {
       const now = new Date();
       const weekdays = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
-      document.getElementById('date-text').textContent =
-        `${now.getFullYear()}年${now.getMonth() + 1}月${now.getDate()}日`;
+      const dateStr = `${now.getFullYear()}年${now.getMonth() + 1}月${now.getDate()}日`;
+      document.getElementById('date-text').textContent = dateStr;
       document.getElementById('week-text').textContent = weekdays[now.getDay()];
+
+      // 日期变化时自动更新祝福语
+      if (lastDate && lastDate !== dateStr) {
+        updateBlessing();
+      }
+      lastDate = dateStr;
     }
     updateDate();
     setInterval(updateDate, 60000);
+
+    // 每小时自动更新一条祝福语
+    function scheduleNextHour() {
+      const now = new Date();
+      const nextHour = new Date(now);
+      nextHour.setHours(nextHour.getHours() + 1, 0, 0, 0);
+      const delay = nextHour.getTime() - now.getTime();
+      setTimeout(() => {
+        updateBlessing();
+        scheduleNextHour();
+      }, delay);
+    }
+    scheduleNextHour();
 
     const happyBtn = document.getElementById('happy-btn');
     const blessingText = document.getElementById('blessing-text');
@@ -380,12 +479,9 @@
       if (particles.length > 60) particles.splice(0, particles.length - 60);
     }
 
-    function triggerBlessing() {
-      let index;
-      do { index = Math.floor(Math.random() * blessings.length); }
-      while (index === lastIndex && blessings.length > 1);
-      lastIndex = index;
-      blessingText.textContent = blessings[index];
+    function updateBlessing() {
+      const msg = generateBlessing();
+      blessingText.textContent = msg;
       blessingText.classList.remove('show', 'pulse');
       void blessingText.offsetWidth;
       blessingText.classList.add('show');
@@ -394,14 +490,12 @@
       spawnExtraParticles();
     }
 
-    happyBtn.addEventListener('click', triggerBlessing);
+    happyBtn.addEventListener('click', updateBlessing);
 
     window.addEventListener('DOMContentLoaded', () => {
       setTimeout(() => {
-        const index = Math.floor(Math.random() * blessings.length);
-        blessingText.textContent = blessings[index];
+        blessingText.textContent = generateBlessing();
         blessingText.classList.add('show');
-        lastIndex = index;
       }, 500);
     });
   </script>
